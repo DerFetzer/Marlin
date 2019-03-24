@@ -685,8 +685,8 @@
       #define BEEPER_PIN             EXP1_01_PIN
 
       #if ENABLED(CR10_STOCKDISPLAY)
-        #define BTN_EN1              EXP1_03_PIN
-        #define BTN_EN2              EXP1_05_PIN
+        #define BTN_EN1              44
+        #define BTN_EN2              42
       #else
         #define BTN_EN1              EXP2_03_PIN
         #define BTN_EN2              EXP2_05_PIN

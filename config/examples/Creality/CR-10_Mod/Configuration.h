@@ -573,9 +573,9 @@
                                   // Set/get with gcode: M301 E[extruder number, 0-2]
 
   // Stock CR-10 tuned for 70C
-  #define DEFAULT_Kp 18.86
-  #define DEFAULT_Ki 1.34
-  #define DEFAULT_Kd 66.45
+  #define DEFAULT_Kp 23.57
+  #define DEFAULT_Ki 2.32
+  #define DEFAULT_Kd 59.87
 
 #endif // PIDTEMP
 
@@ -613,9 +613,9 @@
   //#define PID_BED_DEBUG // Sends debug data to the serial port.
 
   // Stock CR-10 Bed Tuned for 70C
-  #define DEFAULT_bedKp 426.68
-  #define DEFAULT_bedKi 78.92
-  #define DEFAULT_bedKd 576.71
+  #define DEFAULT_bedKp 322.51
+  #define DEFAULT_bedKi 63.51
+  #define DEFAULT_bedKd 1091.80
 
   // FIND YOUR OWN: "M303 E-1 C8 S90" to run autotune on the bed at 90 degreesC for 8 cycles.
 #endif // PIDTEMPBED
@@ -935,7 +935,7 @@
  * When changing speed and direction, if the difference is less than the
  * value set here, it may happen instantaneously.
  */
-//#define CLASSIC_JERK
+#define CLASSIC_JERK
 #if ENABLED(CLASSIC_JERK)
   #define DEFAULT_XJERK 10.0
   #define DEFAULT_YJERK 10.0
@@ -975,7 +975,7 @@
  *
  * See https://github.com/synthetos/TinyG/wiki/Jerk-Controlled-Motion-Explained
  */
-#define S_CURVE_ACCELERATION
+// #define S_CURVE_ACCELERATION
 
 //===========================================================================
 //============================= Z Probe Options =============================
@@ -1150,7 +1150,7 @@
 #define XY_PROBE_FEEDRATE 8000
 
 // Feedrate (mm/min) for the first approach when double-probing (MULTIPLE_PROBING == 2)
-#define Z_PROBE_FEEDRATE_FAST HOMING_FEEDRATE_Z
+#define Z_PROBE_FEEDRATE_FAST (4*60)
 
 // Feedrate (mm/min) for the "accurate" probe of each point
 #define Z_PROBE_FEEDRATE_SLOW (Z_PROBE_FEEDRATE_FAST / 2)
@@ -1330,7 +1330,7 @@
 
 // The size of the printable area
 #define X_BED_SIZE 300
-#define Y_BED_SIZE 300
+#define Y_BED_SIZE 280 // limit Y size due to enclosure
 
 // Travel limits (mm) after homing, corresponding to endstop positions.
 #define X_MIN_POS 0
